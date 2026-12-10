@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>REPLACE: your focused article title</title>
   <script src="https://www.gstatic.com/charts/loader.js"></script>
- <style>
+  <style>
     body { margin: 0 auto; padding: 0 24px 48px; max-width: 760px; background: #263141; color: #e2dfce;
            font-family: Georgia, "Times New Roman", serif; line-height: 1.65; font-size: 18px; }
     h1, h2, h3, nav, button, figcaption, .meta { font-family: "Segoe UI", Arial, sans-serif; }
@@ -30,9 +30,9 @@
     .refs p { margin: 0 0 14px; padding-left: 1.5em; text-indent: -1.5em; font-size: 0.95rem; }
     .meta { font-size: 0.9rem; margin-top: 32px; }
   </style>
+</head>
 
 <body>
-  <!-- Banner -->
   <img class="banner" src="uos logo download.png" alt="University of Surrey banner">
 
   <h1>ENG0018 Computer Laboratory 2026/27</h1>
@@ -41,7 +41,6 @@
   <h2 class="title">REPLACE: your focused article title</h2>
   <hr>
 
-  <!-- Table of contents -->
   <nav aria-label="Table of contents">
     <strong>Table of contents</strong>
     <ul>
@@ -54,11 +53,9 @@
     </ul>
   </nav>
 
-  <!-- Abstract (not counted in the word limit; maximum 150 words) -->
   <h3 id="Abstract">Abstract</h3>
   <p>REPLACE: a standalone summary of your whole article in 150 words or fewer.</p>
 
-  <!-- Everything between the abstract and the references is counted -->
   <div id="Article_InText">
 
     <h3 id="Introduction">Introduction</h3>
@@ -69,12 +66,10 @@
     <p>REPLACE: explain entropy in plain language and discuss your sources together. Refer to the figure in the text, for example: Figure 1 shows how the number of arrangements changes as particles spread out.</p>
 
     <figure>
-      <!-- nocount: the chart's own axis labels should not be counted as words -->
       <div id="chart_div" class="nocount" role="img" aria-label="Column chart of the number of arrangements for 10 particles split between two halves of a box"></div>
       <figcaption>Figure 1: Number of ways (W) to arrange 10 particles with k of them in the left half of a box. Calculated by the author as the binomial coefficient C(10, k).</figcaption>
     </figure>
 
-    <!-- Interactive element (also excluded from the word count) -->
     <div class="widget nocount">
       <label for="slider">Particles in the left half: <strong id="kval">5</strong> of 10</label>
       <input type="range" id="slider" min="0" max="10" value="5">
@@ -89,39 +84,38 @@
   </div>
 
   <h3 id="Presentation">Presentation</h3>
-  <!-- Upload your exported .mp4 to the repository and make the file name below match exactly -->
   <video src="ENG0018_Presentation.mp4" width="800" height="450" controls></video>
 
   <h3 id="References">References</h3>
   <div class="refs">
-    <!-- Each reference needs an id so the in-text citation can link to it, and a link to the source -->
     <p id="ref1">REPLACE: Author, A. (Year) 'Title', <em>Journal</em>, volume(issue), pp. pages. Available at: <a href="https://REPLACE">https://REPLACE</a> (Accessed: 11 December 2026).</p>
     <p id="ref2">REPLACE: second reference, in Cite Them Right Harvard style, with link.</p>
     <p id="ref3">REPLACE: third reference.</p>
     <p id="ref4">REPLACE: fourth reference (at least one must be peer-reviewed).</p>
   </div>
 
-  <!-- ///////////////////////// Word count and last update ///////////////////////// -->
   <p id="totalWordCount" class="meta"></p>
   <div id="last-updated" class="meta">Loading last update time...</div>
   <p><button onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button></p>
 
   <script>
-    // ---- Interactive slider and Google chart (entropy: S = k ln W) ----
     var N = 10;
-    function choose(n, k) { var r = 1; for (var i = 1; i <= k; i++) { r = r * (n - k + i) / i; } return Math.round(r); }
-
+    function choose(n, k) {
+      var r = 1;
+      for (var i = 1; i <= k; i++) { r = r * (n - k + i) / i; }
+      return Math.round(r);
+    }
     function updateReadout() {
       var k = parseInt(document.getElementById("slider").value, 10);
       var W = choose(N, k);
       document.getElementById("kval").textContent = k;
-      document.getElementById("readout").textContent =
-       "Arrangements W = " + W + " out of 1024 in total. Entropy S = k_B ln W = " + Math.log(W).toFixed(2) + " k_B (k_B is Boltzmann's constant).";
+      document.getElementById("readout").textContent = "Arrangements W = " + W + " out of 1024 in total. Entropy S = k_B ln W = " + Math.log(W).toFixed(2) + " k_B (k_B is Boltzmann's constant).";
+    }
     document.getElementById("slider").addEventListener("input", updateReadout);
     updateReadout();
+  </script>
 
-    google.charts.load("current", { packages: ["corechart"] });
-    google.charts.setOnLoadCallback(drawChart);
+  <script>
     function drawChart() {
       var data = new google.visualization.DataTable();
       data.addColumn("string", "Particles in left half");
@@ -131,15 +125,28 @@
         title: "Arrangements of 10 particles in a two-part box",
         titleTextStyle: { color: "#f5f2e3" },
         backgroundColor: "#263141",
-        hAxis: { title: "Particles in the left half (k)", titleTextStyle: { color: "#e2dfce" }, textStyle: { color: "#e2dfce" } },
-        vAxis: { title: "Number of arrangements (W)", titleTextStyle: { color: "#e2dfce" }, textStyle: { color: "#e2dfce" }, gridlines: { color: "#46546b" } },
-        colors: ["#e2dfce"], legend: { position: "none" }
+        hAxis: {
+          title: "Particles in the left half (k)",
+          titleTextStyle: { color: "#e2dfce" },
+          textStyle: { color: "#e2dfce" }
+        },
+        vAxis: {
+          title: "Number of arrangements (W)",
+          titleTextStyle: { color: "#e2dfce" },
+          textStyle: { color: "#e2dfce" },
+          gridlines: { color: "#46546b" }
+        },
+        colors: ["#e2dfce"],
+        legend: { position: "none" }
       };
       new google.visualization.ColumnChart(document.getElementById("chart_div")).draw(data, options);
     }
-    window.addEventListener("resize", function () { if (window.google && google.visualization) { drawChart(); } });
+    google.charts.load("current", { packages: ["corechart"] });
+    google.charts.setOnLoadCallback(drawChart);
+    window.addEventListener("resize", drawChart);
+  </script>
 
-    // ---- Word count: counts everything inside #Article_InText except .nocount parts ----
+  <script>
     function displayTotalWordCount() {
       var clone = document.getElementById("Article_InText").cloneNode(true);
       var skip = clone.querySelectorAll(".nocount");
@@ -148,8 +155,9 @@
       document.getElementById("totalWordCount").innerText = "Total word count: " + words.length;
     }
     window.addEventListener("load", displayTotalWordCount);
+  </script>
 
-    // ---- Time stamp: last commit time from the GitHub API ----
+  <script>
     async function getLastUpdatedTime() {
       const username = 'FEPSFY7006652';
       const repo = 'FY7006652';
