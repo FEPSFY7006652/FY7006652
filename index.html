@@ -118,8 +118,7 @@ html
       var W = choose(N, k);
       document.getElementById("kval").textContent = k;
       document.getElementById("readout").textContent =
-        "Arrangements W = " + W + " out of 1024 in total. Entropy S = k ln W = " + Math.log(W).toFixed(2) + " k (k is Boltzmann's constant).";
-    }
+       "Arrangements W = " + W + " out of 1024 in total. Entropy S = k_B ln W = " + Math.log(W).toFixed(2) + " k_B (k_B is Boltzmann's constant).";
     document.getElementById("slider").addEventListener("input", updateReadout);
     updateReadout();
 
