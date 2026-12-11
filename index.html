@@ -59,10 +59,12 @@
   <div id="Article_InText">
 
     <h3 id="Introduction">Introduction</h3>
-   <p>Imagine a cup slipping off a table and smashing on the floor. You have seen this happen, but you have never seen the pieces leap back together and then land back on the table. This is strange, because the basic laws of physics work just as well when time runs backward <a href="#ref1">(Lebowitz, 1993)</a>. Nothing in them forbids a broken cup from mending itself. So why does everyday life only go one way?</p>
-   <p>The answer is an idea called entropy, which is really a way of counting. There are only a few ways for a cup to be whole, but countless ways for it to be in pieces. Nature tends toward the more likely arrangements. This matters to engineers too, because it means no engine can turn all of its heat into useful movement. I will explain how entropy gives time its direction, and what that means for the engineering world around us.</p>
+<p>Imagine a cup slipping off a table and smashing on the floor. You have seen this happen, but you have never seen the pieces leap back together and then land back on the table. This is strange, because the basic laws of physics work just as well when time runs backward <a href="#ref1">(Lebowitz, 1993)</a>. Nothing in them forbids a broken cup from mending itself. So why does everyday life only go one way?</p>
+<p>The answer is an idea called entropy, which is really a way of counting. There are only a few ways for a cup to be whole, but countless ways for it to be in pieces. Nature tends toward the more likely arrangements. This matters to engineers too, because it means no engine can turn all of its heat into useful movement. I will explain how entropy gives time its direction, and what that means for the engineering world around us.</p>
     <h3 id="Discussion">Discussion</h3>
-    <p>REPLACE: explain entropy in plain language and discuss your sources together. Refer to the figure in the text, for example: Figure 1 shows how the number of arrangements changes as particles spread out.</p>
+    <p><p>Entropy is easiest to understand through a game of flipping ten coins. What is the probability that all ten coins land on heads? Because there is only one way that this can happen out of the 1,024 different possible outcomes of flipping ten coins, it is very unlikely to occur. There are, however, 252 ways out of the 1,024 outcomes where there can be five heads and five tails. Therefore, although unlikely, getting all heads is far from impossible.</p>
+
+<p>Entropy, when applied to physical objects, counts the number of microscopic configurations, or states, we can't distinguish. For example, gas particles in a box can have various configurations we cannot tell apart. Entropy is related to the number of these microstates. This idea of counting microstates helps us understand why everyday processes happen in one direction only, even though the laws of motion are symmetric in time <a href="#ref1">(Lebowitz, 1993)</a>. Figure 1 shows ten particles, each can be on the left or the right side of the box. There is only one state with all particles on the left side, and 252 states with five on the left and five on the right. You can use the slider below to verify this for yourself.</p></p>
 
     <figure>
       <div id="chart_div" class="nocount" role="img" aria-label="Column chart of the number of arrangements for 10 particles split between two halves of a box"></div>
@@ -75,7 +77,15 @@
       <div id="readout"></div>
     </div>
 
-    <p>REPLACE: continue your discussion here.</p>
+    <p><p>In a normal sized room there are vastly more particles than in my example, so there are even more states corresponding to uniform dispersion of particles than lopsided ones. This is why milk mixed in tea will never separate out again, and why a broken cup will not repair itself. While there is nothing in physics that would forbid such events from happening, it is simply more likely that they will not happen <a href="#ref1">(Lebowitz, 1993)</a>. I find <a href="#ref5">Veritasium (2023)</a>'s comment about entropy particularly interesting because they say that it's probably one of the most vital ideas in the whole of physics but also one of the least understood, potentially giving time a direction.</p>
+
+<p>Similarly, with heat, a hot cup of tea will cool down to match the room, and the room will never heat the tea up again. Energy spreads out because there are more ways for it to be spread out than concentrated. Engines try to use the heat moving from high to low temperatures to do useful work, but because of the natural tendency of energy to spread out, some of it is wasted as heat.</p>
+
+<p>Sadi Carnot was one of the first to try and figure this out. During his life, steam engines were only able to convert about 3% of the heat into work. To try and find out why this was, Carnot studied what would happen in an engine without any loss of energy <a href="#ref5">(Veritasium, 2023)</a>. This theoretical engine would be able to run backwards, doing what was previously done in reverse. Real engines are irreversible due to the turbulence and friction within them. Therefore, some heat is always given off to the cooler environment, which is the reason why no engine can have 100% efficiency <a href="#ref3">(OpenStax, no date)</a>.</p>
+
+<p>Maximum efficiency is given by 1 minus the absolute temperature of the cold body divided by that of the hot body <a href="#ref3">(OpenStax, no date)</a>. Real machines do much worse. MIT News notes that theoretical limits for car engines are 37%, yet they typically run at efficiencies of 20% or less <a href="#ref2">(Chandler, 2010)</a>. This lost energy is given off by the car engine in the form of heat during operation.</p>
+
+<p>Entropy sets bounds for what engineers can do, however, they are still able to manipulate systems to work close to the bounds. Increasing temperature differentials and minimising friction are the most common ways engineers work towards reaching the theoretical limit set by the second law.</p></p>
 
     <h3 id="Conclusion">Conclusion</h3>
     <p>REPLACE: summarise what the sources show and what it means for engineers.</p>
